@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Form</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .login-container {
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .login-card {
+      background: white;
+      padding: 36px 28px;
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .logo {
+      font-size: 2.4rem;
+      margin-bottom: 8px;
+    }
+
+    .login-card h1 {
+      font-size: 1.6rem;
+      color: #2d3748;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: #718096;
+      font-size: 0.9rem;
+      margin-bottom: 26px;
+    }
+
+    form {
+      text-align: left;
+    }
+
+    .input-group {
+      margin-bottom: 16px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.85rem;
+      color: #4a5568;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border 0.2s, box-shadow 0.2s;
+      background: #f7fafc;
+    }
+
+    .input-group input:focus {
+      border-color: #667eea;
+      background: white;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+    }
+
+    .input-group input.invalid {
+      border-color: #e53e3e;
+      background: #fff5f5;
+    }
+
+    .password-wrapper {
+      position: relative;
+    }
+
+    .password-wrapper input {
+      padding-right: 44px;
+    }
+
+    .toggle-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 1.1rem;
+      padding: 4px 8px;
+      color: #718096;
+      line-height: 1;
+    }
+
+    .toggle-btn:hover { color: #2d3748; }
+
+    .error {
+      display: block;
+      color: #e53e3e;
+      font-size: 0.78rem;
+      margin-top: 5px;
+      min-height: 16px;
+    }
+
+    .options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 18px 0 22px;
+      font-size: 0.85rem;
+    }
+
+    .remember {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #4a5568;
+      cursor: pointer;
+    }
+
+    .remember input {
+      width: auto;
+      margin: 0;
+      cursor: pointer;
+      accent-color: #667eea;
+    }
+
+    .forgot {
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .forgot:hover { text-decoration: underline; }
+
+    .login-btn {
+      width: 100%;
+      padding: 13px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+
+    .login-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .login-btn:active { transform: translateY(0); }
+
+    .login-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .signup-text {
+      margin-top: 22px;
+      font-size: 0.88rem;
+      color: #718096;
+    }
+
+    .signup-text a {
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .signup-text a:hover { text-decoration: underline; }
+
+    .success-message {
+      margin-top: 16px;
+      padding: 10px;
+      background: #f0fff4;
+      border: 1px solid #9ae6b4;
+      color: #2f855a;
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 380px) {
+      .login-card { padding: 28px 20px; }
+      .login-card h1 { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-card">
+      <div class="logo">🔐</div>
+      <h1>Welcome Back</h1>
+      <p class="subtitle">Please login to your account</p>
+
+      <form id="loginForm" novalidate>
+        <div class="input-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="you@example.com" autocomplete="email">
+          <span class="error" id="emailError"></span>
+        </div>
+
+        <div class="input-group">
+          <label for="password">Password</label>
+          <div class="password-wrapper">
+            <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password">
+            <button type="button" id="togglePassword" class="toggle-btn" aria-label="Show password">👁</button>
+          </div>
+          <span class="error" id="passwordError"></span>
+        </div>
+
+        <div class="options">
+          <label class="remember">
+            <input type="checkbox" id="remember">
+            <span>Remember me</span>
+          </label>
+          <a href="#" class="forgot">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="login-btn">Login</button>
+      </form>
+
+      <p class="signup-text">Don't have an account? <a href="#">Sign up</a></p>
+    </div>
+  </div>
+
+  <script>
+    // ===== DEMO CREDENTIALS =====
+    const VALID_EMAIL = 'admin@example.com';
+    const VALID_PASSWORD = '123456';
+
+    // ===== ELEMENTS =====
+    const form = document.getElementById('loginForm');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const emailError = document.getElementById('emailError');
+    const passwordError = document.getElementById('passwordError');
+    const toggleBtn = document.getElementById('togglePassword');
+    const rememberCheckbox = document.getElementById('remember');
+    const loginBtn = document.querySelector('.login-btn');
+
+    // ===== SHOW / HIDE PASSWORD =====
+    toggleBtn.addEventListener('click', () => {
+      const isPassword = passwordInput.type === 'password';
+      passwordInput.type = isPassword ? 'text' : 'password';
+      toggleBtn.textContent = isPassword ? '🙈' : '👁';
+    });
+
+    // ===== VALIDATION HELPERS =====
+    function validateEmail(email) {
+      const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return regex.test(email);
+    }
+
+    function setError(input, errorEl, message) {
+      input.classList.add('invalid');
+      errorEl.textContent = message;
+    }
+
+    function clearError(input, errorEl) {
+      input.classList.remove('invalid');
+      errorEl.textContent = '';
+    }
+
+    // Live validation - clear errors on typing
+    emailInput.addEventListener('input', () => clearError(emailInput, emailError));
+    passwordInput.addEventListener('input', () => clearError(passwordInput, passwordError));
+
+    // ===== FORM SUBMIT =====
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      let isValid = true;
+
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+
+      // Email validation
+      if (!email) {
+        setError(emailInput, emailError, 'Email is required');
+        isValid = false;
+      } else if (!validateEmail(email)) {
+        setError(emailInput, emailError, 'Please enter a valid email');
+        isValid = false;
+      }
+
+      // Password validation
+      if (!password) {
+        setError(passwordInput, passwordError, 'Password is required');
+        isValid = false;
+      } else if (password.length < 6) {
+        setError(passwordInput, passwordError, 'Password must be at least 6 characters');
+        isValid = false;
+      }
+
+      if (!isValid) return;
+
+      // Simulate login check
+      loginBtn.disabled = true;
+      loginBtn.textContent = 'Logging in...';
+
+      setTimeout(() => {
+        if (email === VALID_EMAIL && password === VALID_PASSWORD) {
+          if (rememberCheckbox.checked) {
+            localStorage.setItem('rememberedEmail', email);
+          } else {
+            localStorage.removeItem('rememberedEmail');
+          }
+          showSuccess('✅ Login successful! Welcome back.');
+        } else {
+          setError(passwordInput, passwordError, 'Invalid email or password');
+        }
+        loginBtn.disabled = false;
+        loginBtn.textContent = 'Login';
+      }, 800);
+    });
+
+    // ===== SUCCESS MESSAGE =====
+    function showSuccess(message) {
+      const existing = document.querySelector('.success-message');
+      if (existing) existing.remove();
+
+      const msg = document.createElement('div');
+      msg.className = 'success-message';
+      msg.textContent = message;
+      form.appendChild(msg);
+
+      setTimeout(() => msg.remove(), 3000);
+    }
+
+    // ===== LOAD REMEMBERED EMAIL =====
+    window.addEventListener('load', () => {
+      const savedEmail = localStorage.getItem('rememberedEmail');
+      if (savedEmail) {
+        emailInput.value = savedEmail;
+        rememberCheckbox.checked = true;
+      }
+    });
+  </script>
+</body>
+</html>
